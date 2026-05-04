@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>HTML in Canvas Experimental Demo</title>
+	</head>
+	<body>
+		<main class="app">
+			<h1 class="title">HTML in Canvas API Quick Demo</h1>
+			<p class="subtitle">
+				This page tests the experimental Chromium API from WICG:
+				<span class="mono">layoutsubtree + onpaint + drawElementImage + requestPaint</span>.
+			</p>
+
+			<section class="status" id="status">Checking API support...</section>
+
+			<section class="layout">
+				<canvas id="canvas" layoutsubtree="true">
+					<form id="panel" aria-label="Canvas child HTML form">
+						<h3>Ship Console</h3>
+						<label class="row"><span>Name</span><input id="shipName" value="Canvas Voyager" /></label>
+						<label class="row"
+							><span>Mode</span>
+							<select id="mode">
+								<option>Survey</option>
+								<option selected>Cruise</option>
+								<option>Dock</option>
+							</select>
+						</label>
+						<label class="row"><span>Power</span><input id="power" type="range" min="0" max="100" value="72" /></label>
+						<div class="actions">
+							<button type="button">Abort</button>
+							<button type="submit" class="launch">Launch</button>
+						</div>
+					</form>
+				</canvas>
+
+				<aside class="controls">
+					<h2>Canvas Draw Transform</h2>
+					<label>Translate X <input id="x" type="range" min="0" max="500" value="110" /></label>
+					<label>Translate Y <input id="y" type="range" min="0" max="300" value="70" /></label>
+					<label>Rotate (deg) <input id="rot" type="range" min="-30" max="30" value="-6" /></label>
+					<button id="paintNow" type="button">requestPaint()</button>
+					<div class="mono" id="paintMeta">paint count: 0</div>
+				</aside>
+			</section>
+		</main>
+		<script type="module" src="/src/main.js"></script>
+	</body>
+</html>
